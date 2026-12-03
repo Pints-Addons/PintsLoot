@@ -1,5 +1,14 @@
 Pint's Loot - Changelog
 
+v1.1.11
+- Professions > Enchanting: a list of slots down the left (Weapon, 2H Weapon, Chest, Bracer, Cloak, Boots, Gloves, Shield,
+  Other) shows just that slot's enchants, and the Type column says which slot each one is for.
+- Recipe tooltips: the skill-up levels (orange, yellow, green, grey) and every material with its auction or vendor
+  price and the total (with Pint's Professions).
+- Recipe tooltips: where to get it - the vendor and where they stand, the drop, quest or trainer - and the reputation
+  it asks for (with Recipe Sources).
+- WoW Forever: enchants show their own icons instead of question marks, and searching finds them by name.
+
 v1.1.10
 - Professions page: recipes whose item isn't in the loot list (most crafted goods, and WoW Forever's new items) show
   the item's name, quality and type instead of "Item 4357" - the recipe's name at first, the item's own once the game

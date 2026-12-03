@@ -176,6 +176,23 @@ local function Visible(id)
   if db().usable and P.IsGear(id) and not P.Usable(id) then return false end
   return true
 end
+-- a spell's name and icon (WoW Forever's client has only C_Spell)
+local function SpellNI(id)
+  if C_Spell and C_Spell.GetSpellInfo then
+    local ok, i = pcall(C_Spell.GetSpellInfo, id)
+    if ok and i then return i.name, i.iconID end
+  end
+  if GetSpellInfo then local n, _, ic = GetSpellInfo(id); return n, ic end
+end
+-- the slot an enchant goes on, from its name: "Enchant Chest - Minor Health" -> Chest
+local ENCH_SLOTS = { "2H Weapon", "Weapon", "Chest", "Bracer", "Cloak", "Boots", "Gloves", "Shield" }
+local function EnchSlot(name)
+  local s = name and name:match("^Enchant (.-) %- ")
+  if not s then return nil end
+  for _, k in ipairs(ENCH_SLOTS) do if s == k then return k end end
+  return "Other"
+end
+local slotFilter            -- (Enchanting: only this slot's enchants)
 local function AddGroup(out, g, page, withHead)
   local kind, list = g[2], g[4]
   local items = {}
@@ -183,7 +200,11 @@ local function AddGroup(out, g, page, withHead)
     for x = 1, #list, 5 do
       local created = list[x + 1]
       if Visible(created) then
-        items[#items + 1] = { id = created > 0 and created or (list[x + 4] > 0 and list[x + 4] or 0), craft = { list[x], created, list[x + 2], list[x + 3], list[x + 4] }, src = page[1] }
+        local e = { id = created > 0 and created or (list[x + 4] > 0 and list[x + 4] or 0), craft = { list[x], created, list[x + 2], list[x + 3], list[x + 4] }, src = page[1] }
+        if created == 0 then e.slot = EnchSlot((SpellNI(list[x]))) end
+        if not (slotFilter and page[1] == "Enchanting" and created == 0 and e.slot ~= slotFilter) and not (slotFilter and page[1] == "Enchanting" and created ~= 0) then
+          items[#items + 1] = e
+        end
       end
     end
   else
@@ -229,7 +250,7 @@ local function BuildSearch()
           AddGroup(tmp, g, page, false)
           for _, e in ipairs(tmp) do
             local it = P.ITEMS[e.id]
-            local name = it and it[6] or (e.craft and GetSpellInfo and GetSpellInfo(e.craft[1])) or ""
+            local name = it and it[6] or (e.craft and (SpellNI(e.craft[1]))) or ""
             if name:lower():find(text, 1, true) and not seen[e.id .. (e.craft and ("." .. e.craft[1]) or "")] then
               seen[e.id .. (e.craft and ("." .. e.craft[1]) or "")] = true
               n = n + 1
@@ -304,6 +325,37 @@ local function RowTip(r)
     GameTooltip:AddDoubleLine("Learned from", SRC[e.craft[4]] or "?", 0.8, 0.8, 0.8, 1, 1, 1)
     local rit = e.craft[5] > 0 and P.ITEMS[e.craft[5]]
     if rit then GameTooltip:AddDoubleLine("Recipe", rit[6], 0.8, 0.8, 0.8, 1, 1, 1) end
+    -- where exactly (Recipe Sources): the vendor and where they stand, the drop, the quest, the trainer - and any
+    -- reputation the recipe asks for
+    local RS = _G.RecipeSourcesAPI
+    if RS and RS.Where then
+      local ok, where, recipeItem = pcall(RS.Where, e.craft[1])
+      if ok and where and #where > 0 then
+        GameTooltip:AddLine("Where to get it", 1, 0.82, 0)
+        for k = 1, math.min(5, #where) do GameTooltip:AddLine("  " .. where[k].text, 1, 1, 1, true) end
+        if #where > 5 then GameTooltip:AddLine("  ...and " .. (#where - 5) .. " more", 0.6, 0.6, 0.6) end
+      end
+      local ritem = (ok and recipeItem) or (e.craft[5] > 0 and e.craft[5]) or nil
+      local rep = ritem and RS.RepNeeded and select(2, pcall(RS.RepNeeded, ritem))
+      if type(rep) == "string" then GameTooltip:AddDoubleLine("Reputation needed", rep, 0.8, 0.8, 0.8, 1, 0.5, 0.5) end
+    end
+    -- (Pint's Professions: skill colours and what it takes, with prices)
+    local PP = _G.PintsProfessions
+    local r2 = PP and PP.PROF and PP.PROF[e.craft[1]]
+    if r2 then
+      GameTooltip:AddDoubleLine("Skill-ups", ("|cffff8040%d|r  |cffffff00%d|r  |cff40c040%d|r  |cff808080%d|r"):format(e.craft[3], r2[4] or 0, r2[5] or 0, r2[6] or 0), 0.8, 0.8, 0.8)
+      local regs, total, miss = r2[7] or {}, 0, false
+      if #regs > 0 then GameTooltip:AddLine("Materials", 1, 0.82, 0) end
+      for k = 1, #regs, 2 do
+        local rid, n = regs[k], regs[k + 1]
+        local rn = (GetItemInfo(rid)) or (P.ITEMS[rid] and P.ITEMS[rid][6]) or ("item " .. rid)
+        local pr = PP.Lowest and PP.Lowest(rid)
+        if not (pr and pr > 0) and PP.VendorBuy then pr = PP.VendorBuy(rid) end
+        if pr and pr > 0 then total = total + pr * n else miss = true end
+        GameTooltip:AddDoubleLine("  " .. n .. " x " .. rn, (pr and pr > 0) and GetCoinTextureString(pr * n) or "", 1, 1, 1, 1, 1, 1)
+      end
+      if total > 0 then GameTooltip:AddDoubleLine("  Total", GetCoinTextureString(total) .. (miss and " +" or ""), 0.8, 0.8, 0.8, 1, 1, 1) end
+    end
   elseif e.src then
     GameTooltip:AddLine(" ")
     GameTooltip:AddLine(e.src .. (e.chance and e.chance > 0 and ("  (" .. e.chance .. "% drop chance)") or ""), 0.8, 0.8, 0.8)
@@ -383,8 +435,8 @@ local function FillItem(r, e, odd)
   -- name and icon
   local name, icon, q
   if e.craft and e.craft[2] == 0 then
-    local sn, _, sicon = GetSpellInfo and GetSpellInfo(e.craft[1])
-    name, icon, q = sn or ("Spell " .. e.craft[1]), sicon, 1
+    local sn, sicon = SpellNI(e.craft[1])
+    name, icon, q = sn or ("Spell " .. e.craft[1]), sicon or "Interface\\Icons\\Trade_Engraving", 1
   else
     name, q = it and it[6], it and it[4] or 1
     if not name and id and id > 0 then
@@ -394,7 +446,7 @@ local function FillItem(r, e, odd)
       if gn then name, q = gn, gq or 1
       else
         if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
-        local sn = e.craft and e.craft[1] and GetSpellInfo and GetSpellInfo(e.craft[1])
+        local sn = e.craft and e.craft[1] and (SpellNI(e.craft[1]))
         name = sn or ("Item " .. tostring(id))
       end
     end
@@ -416,7 +468,7 @@ local function FillItem(r, e, odd)
   nc:SetTextColor(QColor(q))
   if not usable then r.cells[1]:SetTextColor(0.55, 0.55, 0.55) end
   -- type
-  local kind = (e.craft and e.craft[2] == 0) and "Enchant" or e.kindText or (id and P.Kind(id) or "")
+  local kind = (e.craft and e.craft[2] == 0) and ("Enchant" .. (e.slot and (": " .. e.slot) or "")) or e.kindText or (id and P.Kind(id) or "")
   if kind == "" and id and id > 0 then kind = select(6, GetItemInfo(id)) or "" end   -- (the game's own type, once it knows the item)
   r.cells[2]:SetText(kind); r.cells[2]:SetTextColor(0.8, 0.8, 0.8)
   -- required level
@@ -472,7 +524,9 @@ local function NavRow(i)
   b.text = b:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"); b.text:SetPoint("LEFT", 10, 0); b.text:SetPoint("RIGHT", -4, 0)
   b.text:SetJustifyH("LEFT"); b.text:SetWordWrap(false)
   b:SetScript("OnClick", function(self)
-    if tab == "wish" then wishSlot = self.slot else groupIdx = self.gi end
+    if self.isSlot then slotFilter = self.slotVal
+    elseif self.gi == -1 then return
+    elseif tab == "wish" then wishSlot = self.slot else groupIdx = self.gi end
     sf:SetVerticalScroll(0); NS.Refresh()
   end)
   navRows[i] = b
@@ -484,7 +538,7 @@ local function RefreshNav()
   local function add(text, gi)
     i = i + 1
     local b = NavRow(i)
-    b.gi = gi; b.slot = gi; b.text:SetText(text)
+    b.gi = gi; b.slot = gi; b.isSlot = nil; b.text:SetText(text)
     local sel
     if tab == "wish" then sel = (gi == wishSlot) else sel = (gi == groupIdx) end
     b.sel:SetShown(sel); b.text:SetTextColor(sel and 1 or 1, sel and 1 or 0.82, sel and 1 or 0)
@@ -496,6 +550,20 @@ local function RefreshNav()
     for gi, g in ipairs(page and page[3] or {}) do
       if GroupShown(g) then add(g[1] .. ((g[3] == 1 and " |cffff5050(H)|r") or (g[3] == 2 and " |cff5080ff(A)|r") or ""), gi) end
     end
+    -- Enchanting: which slot
+    if page and page[1] == "Enchanting" then
+      i = i + 1; local h = NavRow(i); h.isSlot = nil; h.gi = -1; h.text:SetText("|cff909090- Enchants for -|r"); h.sel:Hide(); h:Show()
+      for _, sl in ipairs({ "All slots", "Weapon", "2H Weapon", "Chest", "Bracer", "Cloak", "Boots", "Gloves", "Shield", "Other" }) do
+        i = i + 1
+        local b = NavRow(i)
+        local val = (sl ~= "All slots") and sl or nil
+        b.isSlot, b.slotVal = true, val
+        b.text:SetText(sl)
+        local sel = (slotFilter == val)
+        b.sel:SetShown(sel); b.text:SetTextColor(1, sel and 1 or 0.82, sel and 1 or 0)
+        b:Show()
+      end
+    elseif slotFilter then slotFilter = nil end
   end
   if tab == "wish" then
     local total = 0
