@@ -26,7 +26,9 @@ local HONOR = {
 { "Raider Bork - Mount Quartermaster", 3, 1, { 18245,COST[18245],18246,COST[18246],18247,COST[18247],18248,COST[18248] } },
 }
 D.confirmed = D.confirmed or {}
-for id in pairs(COST) do D.confirmed[id] = true end
+-- Season of Discovery items (ids 200000-239999) are still in Forever's game data and on these vendors' Wowhead pages,
+-- but Wowhead marks them "Unconfirmed in Forever" and the server won't describe them: Quarantine.lua moves them out
+for id in pairs(COST) do if id < 200000 or id >= 240000 then D.confirmed[id] = true end end
 local pc
 for _, c in ipairs(D.cats) do if c[1] == "PvP" then pc = c end end
 if not pc then return end

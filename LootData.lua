@@ -3988,7 +3988,7 @@ PintsLootData = { cats = {
 [21546]={0,3,40,1,0,"Elixir of Greater Firepower"},
 [21547]={0,906,0,2,0,"Recipe: Elixir of Greater Firepower"},
 [21548]={0,901,0,3,0,"Pattern: Stormshroud Gloves"},
-[21563]={11,400,60,4,261008,"Don Rodrigo's Band"},
+[21563]={11,400,60,4,0,"Don Rodrigo's Band"},
 [21565]={12,400,40,3,262096,"Rune of Perfection"},
 [21566]={12,400,20,3,262096,"Rune of Perfection"},
 [21567]={12,400,40,3,260623,"Rune of Duty"},

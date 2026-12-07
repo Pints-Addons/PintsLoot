@@ -42,7 +42,7 @@ local pv = Cat("PvP")
 if pv then
 	local keep = {}
 	for _, p in ipairs(pv[2]) do
-		if not (p[2] or ""):find("WoW Forever", 1, true) then Split(p) end
+		Split(p)   -- (the Forever pages too: their Season of Discovery items aren't confirmed)
 		if #p[3] > 0 then keep[#keep + 1] = p end
 	end
 	pv[2] = keep

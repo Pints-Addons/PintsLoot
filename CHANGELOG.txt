@@ -1,5 +1,10 @@
 Pint's Loot - Changelog
 
+v1.1.12
+- WoW Forever: the honor quartermasters' Season of Discovery items (Wowhead marks them unconfirmed in Forever, and the
+  game won't load them - "Item 220830") move to the Not confirmed on Forever category.
+- Don Rodrigo's Band is no longer greyed out as unusable (bad class data).
+
 v1.1.11
 - Professions > Enchanting: a list of slots down the left (Weapon, 2H Weapon, Chest, Bracer, Cloak, Boots, Gloves, Shield,
   Other) shows just that slot's enchants, and the Type column says which slot each one is for.
