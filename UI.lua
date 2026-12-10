@@ -71,9 +71,18 @@ local function Cost(c)
   if (c[1] or 0) > 0 then parts[#parts + 1] = Money(c[1]) end
   if (c[2] or 0) > 0 then parts[#parts + 1] = c[2] .. " honor" end
   for x = 3, #c, 2 do
+    -- (a negative id: a currency - Merchant's Favor - by its name, short: "45 Favor")
+    if c[x] < 0 then
+      local ci = C_CurrencyInfo and C_CurrencyInfo.GetCurrencyInfo and C_CurrencyInfo.GetCurrencyInfo(-c[x])
+      local cn = ci and ci.name
+      if issecretvalue and cn and issecretvalue(cn) then cn = nil end
+      local icon = ci and ci.iconFileID and not (issecretvalue and issecretvalue(ci.iconFileID)) and ("|T" .. ci.iconFileID .. ":0|t") or ""
+      parts[#parts + 1] = c[x + 1] .. " " .. icon .. (cn and cn:gsub("^Merchant's ", "") or "Favor")
+    else
     local n = MARK[c[x]] or (C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(c[x])) or (GetItemInfo and GetItemInfo(c[x]))
     if issecretvalue and n and issecretvalue(n) then n = nil end
     parts[#parts + 1] = c[x + 1] .. " " .. (n and (MARK[c[x]] and (n .. " marks") or n) or "marks")
+    end
   end
   return table.concat(parts, " + ")
 end
@@ -216,7 +225,8 @@ local function AddGroup(out, g, page, withHead)
           src = (g[1] == page[1]) and page[1] or (g[1] .. " - " .. page[1]), kindText = kindText }
         if kind == 4 then
           local it = P.ITEMS[id]
-          e.price = (list[x + 1] or 0) > 0 and list[x + 1] or nil
+          local pr = list[x + 1]
+          e.price = (type(pr) == "table" or (type(pr) == "number" and pr > 0)) and pr or nil
           e.note = it and it[7]
         end
         items[#items + 1] = e

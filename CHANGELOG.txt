@@ -1,5 +1,13 @@
 Pint's Loot - Changelog
 
+v1.1.13
+- WoW Forever: Onyxia's Lair is open (9 December) - out of "Not confirmed on Forever" and back under Dungeons &
+  Raids, with its Classic loot until Wowhead has Forever's raid drops.
+- WoW Forever: Durotar Supply and Logistics and the Azeroth Commerce Authority list everything their camps sell for
+  Merchant's Favor - all 313 profession recipes (Alchemy, Blacksmithing, Cooking, Enchanting, Engineering,
+  Leatherworking, Tailoring), the profession certifications and signs, the Pack Kodo, Packmule Treat and Forged
+  Delivery Receipt - each with its price in Merchant's Favor and the standing it needs (none, Friendly or Honored).
+
 v1.1.12
 - WoW Forever: the honor quartermasters' Season of Discovery items (Wowhead marks them unconfirmed in Forever, and the
   game won't load them - "Item 220830") move to the Not confirmed on Forever category.

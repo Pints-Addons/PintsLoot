@@ -363,9 +363,7 @@ local L = {
 	{ "Blackmaw Hold", {
 		{ "Varrox Bleakhoof", { 280074, 35, 280076, 31, 280075, 29 } },
 	} },
-	{ "Onyxia's Lair", {
-		{ "Onyxia", { 17966, 84, 15410, 4, 13003, 3, 13146, 3, 17962, 3, 17963, 3, 17964, 3, 17965, 3, 17969, 3, 21106, 0, 22890, 0 } },
-	} },
+	-- (Onyxia's Lair: Wowhead's Forever list has no raid loot yet - the Classic table stays until it does)
 	{ "City of Dalaran", {
 		{ "Atrexis the Grave Knight", { 273032, 35, 273036, 35, 273033, 30 } },
 		{ "Arcane Anomaly", { 273031, 33, 273034, 33, 273035, 33 } },

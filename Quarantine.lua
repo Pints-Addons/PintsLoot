@@ -5,7 +5,7 @@
 if type(issecretvalue) ~= "function" then return end   -- (WoW Forever only)
 local D = PintsLootData
 if not (D and D.cats) then return end
-local OPEN = {}          -- raids open on WoW Forever, by name, e.g. ["Molten Core"] = true
+local OPEN = { ["Onyxia's Lair"] = true }   -- raids open on WoW Forever, by name (Onyxia's Lair: 9 December 2026)
 local C = D.confirmed or {}
 local Q = { "Not confirmed on Forever", {}, hidden = true }
 local function Cat(name) for i, c in ipairs(D.cats) do if c[1] == name then return c, i end end end
