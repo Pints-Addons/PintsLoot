@@ -363,7 +363,11 @@ local L = {
 	{ "Blackmaw Hold", {
 		{ "Varrox Bleakhoof", { 280074, 35, 280076, 31, 280075, 29 } },
 	} },
-	-- (Onyxia's Lair: Wowhead's Forever list has no raid loot yet - the Classic table stays until it does)
+	-- Onyxia's Lair (opened 9 December 2026): Wowhead's WoW Forever drops for Onyxia (December 12, 2026) - the Corrupted
+	-- Helms are Forever's tier 2 helm tokens
+	{ "Onyxia's Lair", {
+		{ "Onyxia", { 17966, 68, 279032, 60, 279033, 57, 279031, 55, 18422, 39, 18423, 37, 18705, 23, 228165, 15, 278549, 14, 278550, 12, 228162, 11, 18205, 10, 17067, 9, 278551, 9, 17064, 9, 228166, 8, 17078, 7, 278548, 8, 278552, 6, 278553, 6, 18813, 6, 17068, 4, 279047, 2, 17075, 1 } },
+	} },
 	{ "City of Dalaran", {
 		{ "Atrexis the Grave Knight", { 273032, 35, 273036, 35, 273033, 30 } },
 		{ "Arcane Anomaly", { 273031, 33, 273034, 33, 273035, 33 } },
@@ -387,6 +391,30 @@ local L = {
 	} },
 }
 local I = {
+	[17966] = { 18, 100, 0, 2, 0, "Onyxia Hide Backpack" },
+	[279032] = { 0, 1200, 60, 4, 0, "Corrupted Helm of the Sentinel" },
+	[279033] = { 0, 1200, 60, 4, 0, "Corrupted Helm of the Harbinger" },
+	[279031] = { 0, 1200, 60, 4, 0, "Corrupted Helm of the Warden" },
+	[18422] = { 0, 1200, 60, 4, 0, "Head of Onyxia" },
+	[18423] = { 0, 1200, 60, 4, 0, "Head of Onyxia" },
+	[18705] = { 0, 1200, 60, 4, 0, "Mature Black Dragon Sinew" },
+	[228165] = { 25, 216, 60, 4, 0, "Dragonslayer's Javelin" },
+	[278549] = { 9, 404, 60, 4, 0, "Bracers of Royal Authority" },
+	[278550] = { 16, 401, 60, 4, 0, "Regent's Veil" },
+	[228162] = { 21, 215, 60, 4, 0, "Deceit" },
+	[18205] = { 2, 400, 60, 4, 0, "Eskhandar's Collar" },
+	[17067] = { 23, 400, 60, 4, 0, "Ancient Cornerstone Grimoire" },
+	[278551] = { 21, 204, 60, 4, 0, "Matron's Call" },
+	[17064] = { 12, 400, 60, 4, 0, "Shard of the Scale" },
+	[228166] = { 17, 210, 60, 4, 0, "Key to the Kingdom" },
+	[17078] = { 16, 401, 60, 4, 0, "Sapphiron Drape" },
+	[278548] = { 6, 401, 60, 4, 0, "Sash of the Broodmother" },
+	[278552] = { 10, 402, 60, 4, 0, "Grips of Influence" },
+	[278553] = { 7, 403, 60, 4, 0, "Prestor's Stride" },
+	[18813] = { 11, 400, 60, 4, 0, "Ring of Binding" },
+	[17068] = { 13, 200, 60, 4, 0, "Deathbringer" },
+	[279047] = { 9, 401, 60, 4, 0, "Black Court Bindings" },
+	[17075] = { 13, 207, 60, 4, 0, "Vis'kag the Bloodletter" },
 	[647] = { 17, 208, 52, 4, 0, "Destiny" },
 	[867] = { 10, 402, 37, 4, 0, "Gloves of Holy Might" },
 	[869] = { 21, 207, 36, 4, 0, "Dazzling Longsword" },

@@ -1,5 +1,12 @@
 Pint's Loot - Changelog
 
+v1.1.14
+- WoW Forever: Onyxia's loot is Forever's now (from Wowhead's WoW Forever drops) - the Corrupted Helms (tier 2 helm
+  tokens), Head of Onyxia, Mature Black Dragon Sinew, the new pieces (Bracers of Royal Authority, Regent's Veil, Matron's
+  Call, Sash of the Broodmother, Grips of Influence, Prestor's Stride, Black Court Bindings, Dragonslayer's Javelin, Deceit,
+  Key to the Kingdom) and the Classic pieces she still drops, with their drop chances. The Classic table (world drops like
+  Aegis of Stormwind, and items Forever doesn't have) is gone.
+
 v1.1.13
 - WoW Forever: Onyxia's Lair is open (9 December) - out of "Not confirmed on Forever" and back under Dungeons &
   Raids, with its Classic loot until Wowhead has Forever's raid drops.
