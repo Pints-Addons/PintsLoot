@@ -1,5 +1,13 @@
 Pint's Loot - Changelog
 
+v1.1.15
+- WoW Forever: the two new raids are in, under Raids - The Barrow Deeps (Chillhowl, Khalith the Dreadspinner, Amethrax,
+  Elder Tangleclaw, Well of Sorrow) and Hyjal Summit (Bandalar, Time-Lost Battalion, Old Gloomlurker, Kathris the
+  Haunted, Elder Minderel, Council of Thorns, Ancient of Decay, Sylvestris Dusksong, Gharalis the Abyssal, Anara Chillwind,
+  Tracker Stillwind, Nythus the Dreambound, The Wild King) - with each boss's loot from Wowhead's WoW Forever loot guides,
+  including the Corrupted Pauldrons, Chestguard and Boots tier tokens. Drop chances aren't known yet. The Barrow Deeps
+  bosses with no loot listed yet (Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow) are left out for now.
+
 v1.1.14
 - WoW Forever: Onyxia's loot is Forever's now (from Wowhead's WoW Forever drops) - the Corrupted Helms (tier 2 helm
   tokens), Head of Onyxia, Mature Black Dragon Sinew, the new pieces (Bracers of Royal Authority, Regent's Veil, Matron's
